@@ -1,1 +1,6 @@
-{}
+{
+  "agenda.sessions.welcome.title": {
+    "value": "Opening remarks & AMA",
+    "base": "Welcome & opening remarks"
+  }
+}
