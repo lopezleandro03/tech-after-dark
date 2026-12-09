@@ -1,4 +1,5 @@
 .intro {
+  --mint: oklch(from var(--green) 0.79 0.16 162);
   container-type: inline-size;
   padding: 0 0 44px;
   background: var(--background);
@@ -21,53 +22,64 @@
 
 .topGlow {
   background: radial-gradient(ellipse 45% 30% at top left,
-    color-mix(in srgb, var(--accent) 47%, var(--background)),
-    color-mix(in srgb, var(--accent) 15%, transparent) 45%, transparent);
+    color-mix(in srgb, var(--accent) 49%, var(--background)),
+    color-mix(in srgb, var(--accent) 17%, transparent) 43%, transparent);
 }
 
 .bottomGlow {
   background: radial-gradient(ellipse 45% 29% at bottom right,
-    color-mix(in srgb, var(--accent) 47%, var(--background)),
-    color-mix(in srgb, var(--accent) 19%, transparent) 52%, transparent);
+    color-mix(in srgb, var(--accent) 51%, var(--background)),
+    color-mix(in srgb, var(--accent) 19%, transparent) 54%, transparent);
 }
 
 .intro .body {
   position: absolute;
   z-index: 1;
-  inset: 11.875cqw 0 auto;
+  inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 25.0625cqw;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 22cqw;
+  align-items: center;
+  align-content: center;
   gap: 3cqw;
-  width: 100%;
+  width: 76cqw;
   max-width: none;
-  margin: 0;
-  padding: 0 6cqw 0 8.6cqw;
+  margin: 0 auto;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .copy {
-  padding-top: 3.35cqw;
+  padding-inline-start: 1.2cqw;
+  border-inline-start: 0.23cqw solid var(--mint);
 }
 
 .copy .name {
-  margin: 0;
-  font-size: 4cqw;
-  font-weight: 650;
-  line-height: 1.13;
+  margin: 0 0 0.65cqw;
+  font-size: 3.65cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .roles {
   display: grid;
-  gap: 0.95cqw;
-  margin-top: 7.1cqw;
-  font-size: 2.45cqw;
-  line-height: 1.16;
+  gap: 0.35cqw;
+  color: var(--muted-foreground);
+  font-size: 1.95cqw;
+  line-height: 1.25;
 }
 
 .roles p {
   margin: 0;
-  white-space: pre-line;
+}
+
+.company {
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 1.3cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .portrait {

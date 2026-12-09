@@ -13,10 +13,16 @@ export default function KyleIntroSlide({ index }) {
         <div className={styles.copy}>
           <Editable as="h1" id="kyleIntro.name" className={styles.name}>Kyle Daigle</Editable>
           <div className={styles.roles}>
-            <Editable as="p" id="kyleIntro.githubRole">Chief Operating Officer, GitHub &amp;</Editable>
-            <Editable as="p" id="kyleIntro.microsoftRole" multiline>
-              {'Chief Marketing Officer of Developer,\nMicrosoft'}
-            </Editable>
+            <p>
+              <Editable as="span" id="kyleIntro.githubRoleLabel">Chief Operating Officer</Editable>
+              {', '}
+              <Editable as="span" id="kyleIntro.githubCompany" className={styles.company}>GitHub</Editable>
+            </p>
+            <p>
+              <Editable as="span" id="kyleIntro.microsoftRoleLabel">Chief Marketing Officer of Developer</Editable>
+              {', '}
+              <Editable as="span" id="kyleIntro.microsoftCompany" className={styles.company}>Microsoft</Editable>
+            </p>
           </div>
         </div>
         <div className={styles.portrait}>
