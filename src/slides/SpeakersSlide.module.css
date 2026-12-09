@@ -1,4 +1,5 @@
 .speakers {
+  --mint: oklch(from var(--green) 0.79 0.16 162);
   container-type: inline-size;
   padding: 0 0 44px;
   background: var(--background);
@@ -43,16 +44,19 @@
 .speakers .body {
   position: absolute;
   z-index: 1;
-  inset: 11% 0 auto;
-  width: 100%;
-  margin: 0;
-  padding: 0 8.5cqw;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  width: 64cqw;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .people {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5cqw;
+  gap: 2.15cqw;
 }
 
 .item {
@@ -61,50 +65,46 @@
 
 .profile {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 26.875cqw;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 16.5cqw;
+  align-items: center;
 }
 
 .copy {
-  padding-top: 6.6cqw;
-}
-
-.item:nth-child(2) .copy {
-  padding-top: 1.65cqw;
+  padding-inline-start: 1.2cqw;
+  border-inline-start: 0.23cqw solid var(--mint);
 }
 
 .profile .name {
-  margin: 0 0 1.35cqw;
-  font-size: 3.2cqw;
-  font-weight: 650;
+  margin: 0 0 0.65cqw;
+  font-size: 2.65cqw;
+  font-weight: 700;
   line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
-.profile .role,
-.profile .company {
+.profile .role {
   margin: 0;
-  font-size: 2cqw;
+  color: var(--muted-foreground);
+  font-size: 1.6cqw;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .profile .company {
-  margin-top: 1.7cqw;
-}
-
-.item:nth-child(2) .company {
-  margin-top: 1cqw;
+  margin: 0.7cqw 0 0;
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 1.05cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .portrait {
   display: block;
-  width: 20cqw;
-  margin-left: 2.5cqw;
+  width: 16.5cqw;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-}
-
-.item:nth-child(2) .portrait {
-  margin-left: 3.125cqw;
 }
