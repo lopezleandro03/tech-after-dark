@@ -36,8 +36,9 @@
 .kahoot .body {
   position: absolute;
   z-index: 1;
-  inset: 3.45cqw 0 auto;
+  inset: 0 0 2.75cqw;
   display: grid;
+  align-content: center;
   gap: 2.2cqw;
   width: 100%;
   margin: 0;

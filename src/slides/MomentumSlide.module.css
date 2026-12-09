@@ -188,7 +188,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :global(html:not([data-export-mode])) .momentum:global(.active) .build {
-    animation: grow2026 15s linear both;
+    animation: grow2026 12s linear both;
   }
 }
 
