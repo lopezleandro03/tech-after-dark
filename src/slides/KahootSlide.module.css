@@ -168,11 +168,35 @@
   background: linear-gradient(120deg, var(--green), var(--border) 36%, var(--border) 64%, var(--purple));
 }
 
-.frame img {
+.collage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1cqw;
+}
+
+.collage > img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 1cqw;
+}
+
+.skateboard {
+  position: absolute;
+  inset: 51.89% 0 0 70.6%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--foreground) 94%, var(--purple));
+}
+
+.skateboard img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .kahoot > :has(.footer) {

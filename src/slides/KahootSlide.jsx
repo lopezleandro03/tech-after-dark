@@ -3,6 +3,8 @@ import kahootLogo from '../data/logos/kahoot.svg'
 import prizes from '../../.github/attachments/attach-image-d6d3772e-dbb5-4022-8a33-81075a076550.png'
 import styles from './KahootSlide.module.css'
 
+const skateboardPhoto = 'https://cdn.shopify.com/s/files/1/0612/6970/4792/files/Home_Skateboard_Front.png?v=1730135621&width=640'
+
 export default function KahootSlide({ index }) {
   return (
     <Slide index={index} className={styles.kahoot}>
@@ -41,10 +43,15 @@ export default function KahootSlide({ index }) {
             <Editable as="span" id="kahoot.prizes.title">Prizes up for grabs</Editable>
           </figcaption>
           <div className={styles.frame}>
-            <img
-              src={prizes}
-              alt="Prize lineup: keyboards, a blue robot figurine, an Octocat plush, playing cards, a GitHub cap, a GitHub hoodie, and colorful GitHub artwork."
-            />
+            <div className={styles.collage}>
+              <img
+                src={prizes}
+                alt="Prize lineup: keyboards, a blue robot figurine, an Octocat plush, playing cards, a GitHub cap, and a GitHub hoodie."
+              />
+              <div className={styles.skateboard}>
+                <img src={skateboardPhoto} alt="GitHub Skateboard Deck" />
+              </div>
+            </div>
           </div>
         </figure>
       </div>
