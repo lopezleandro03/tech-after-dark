@@ -1,0 +1,212 @@
+.momentum {
+  --paper: oklch(from var(--foreground) 0.995 0 h);
+  --ink: var(--background);
+  --banner: oklch(from var(--purple-deep) 0.49 0.25 280);
+  --push: var(--orange, oklch(from var(--pink) 0.53 0.16 52));
+  --commit: oklch(from var(--pink) 0.65 0.23 6);
+  --actions: var(--purple);
+  --merged: oklch(from var(--purple-deep) 0.19 0.055 h);
+  container-type: inline-size;
+  padding: 0 0 44px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.momentum > :global(.accent-bar),
+.orb1,
+.orb2 {
+  display: none;
+}
+
+.momentum .body {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 18.25% minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 2.33cqw;
+  box-sizing: border-box;
+  grid-template-rows: 10.25cqw minmax(0, 1fr);
+}
+
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10.25cqw 11.43cqw;
+  background: var(--banner);
+  color: var(--paper);
+}
+
+.heading {
+  display: grid;
+  align-content: center;
+  gap: 0.38cqw;
+  padding: 0 2.05cqw;
+}
+
+.heading .title {
+  margin: 0;
+  font-size: 4.46cqw;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.heading .subtitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.32cqw;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.terminal,
+.ribbon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  fill: none;
+}
+
+.terminal {
+  background: oklch(from var(--green) 0.84 0.17 h);
+  stroke: var(--merged);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 8;
+}
+
+.ribbon {
+  background: var(--push);
+  stroke: oklch(from var(--push) 0.71 0.15 94);
+  stroke-width: 24;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.metric {
+  min-width: 0;
+  min-height: 0;
+}
+
+.group {
+  --series: var(--push);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 2.33cqw;
+  height: 100%;
+  font-family: var(--font-mono);
+}
+
+.group[data-metric="commits"] { --series: var(--commit); }
+.group[data-metric="actions"] { --series: var(--actions); }
+.group[data-metric="pull-requests"] { --series: var(--merged); }
+
+.group .category {
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: var(--series);
+  color: var(--ink);
+  font-size: 1.55cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.group[data-metric="pull-requests"] .category {
+  color: var(--paper);
+}
+
+.bars {
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.93cqw;
+  min-height: 0;
+  padding: 0 1.6cqw;
+}
+
+.column {
+  --bar-color: var(--series);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 3.33cqw;
+  min-height: 0;
+}
+
+.column[data-period="0"] {
+  --bar-color: color-mix(in srgb, var(--series) 40%, var(--paper));
+}
+
+.column[data-period="1"] {
+  --bar-color: color-mix(in srgb, var(--series) 80%, var(--paper));
+}
+
+.plot {
+  position: relative;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bar-height);
+  border-radius: 1.08cqw 1.08cqw 0 0;
+  background: var(--bar-color);
+}
+
+.value {
+  position: absolute;
+  bottom: calc(100% + 0.5cqw);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.26cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.build .value {
+  color: var(--series);
+  font-size: 1.65cqw;
+  font-weight: 700;
+}
+
+.year {
+  padding-top: 0.72cqw;
+  font-size: 1.28cqw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-export-mode])) .momentum:global(.active) .build {
+    animation: grow2026 15s linear both;
+  }
+}
+
+@keyframes grow2026 {
+  from { height: 0; }
+  to { height: var(--bar-height); }
+}
+
+.momentum > :has(.footnote) {
+  height: 2.33cqw;
+  padding: 0 1.75cqw;
+  border: 0;
+  background: color-mix(in srgb, var(--paper) 70%, var(--ink));
+  color: var(--ink);
+  backdrop-filter: none;
+  font-family: var(--font-mono);
+  font-size: 0.91cqw;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.025em;
+}

@@ -1,0 +1,118 @@
+.agenda {
+  --mint: oklch(from var(--green) 0.79 0.16 162);
+  container-type: inline-size;
+  padding: 0 0 44px;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.agenda > :global(.accent-bar),
+.agenda > :has(.footer) {
+  display: none;
+}
+
+.agenda .topGlow,
+.agenda .bottomGlow {
+  inset: 0;
+  border-radius: 0;
+  filter: none;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.topGlow {
+  background: radial-gradient(ellipse 45% 30% at top left,
+    color-mix(in srgb, var(--accent) 47%, var(--background)),
+    color-mix(in srgb, var(--accent) 15%, transparent) 45%, transparent);
+}
+
+.bottomGlow {
+  background: radial-gradient(ellipse 45% 29% at bottom right,
+    color-mix(in srgb, var(--accent) 47%, var(--background)),
+    color-mix(in srgb, var(--accent) 19%, transparent) 52%, transparent);
+}
+
+.agenda .body {
+  position: absolute;
+  z-index: 1;
+  inset: 4.8cqw 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 1.2cqw 0 2.25cqw;
+  box-sizing: border-box;
+}
+
+.body .title {
+  margin: 0 0 4.5cqw 0.9cqw;
+  color: var(--foreground);
+  font-size: 2.75cqw;
+  font-weight: 450;
+  line-height: 1.18;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.75cqw;
+}
+
+.item {
+  min-width: 0;
+}
+
+.session {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12.65cqw minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.9cqw;
+  padding: 0.5cqw 8.7cqw 0.5cqw 1.55cqw;
+  border-inline-start: 0.33cqw solid var(--mint);
+  background: color-mix(in srgb, var(--mint) 7%, var(--background));
+  font-size: 1.65cqw;
+  line-height: 1.2;
+}
+
+.item:nth-child(even) .session {
+  background: color-mix(in srgb, var(--mint) 15%, var(--background));
+}
+
+.session:has(.portraits img + img) {
+  padding-right: 15.1cqw;
+}
+
+.item:last-child {
+  margin-top: -1.05cqw;
+}
+
+.time {
+  color: var(--mint);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.description {
+  min-width: 0;
+}
+
+.separator {
+  margin-inline: 0.65cqw;
+}
+
+.portraits {
+  position: absolute;
+  inset: 50% 2.1cqw auto auto;
+  display: flex;
+  gap: 0.35cqw;
+  transform: translateY(-50%);
+}
+
+.portraits img {
+  display: block;
+  width: 6.1cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
